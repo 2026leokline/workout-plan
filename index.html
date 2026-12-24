@@ -24,6 +24,19 @@ select{width:100%;font-size:1.12rem;font-weight:800;font-family:inherit;color:va
 .meta b{color:var(--teal);font-size:1rem}
 .foot{margin-top:52px;border-top:1px solid var(--hair);padding-top:20px;color:var(--muted);font-size:.8rem;line-height:2}
 @media(max-width:700px){h1{font-size:2rem}.slot{grid-template-columns:1fr;gap:10px}.block-head h2{font-size:1.3rem}}
+
+.setrow{grid-column:1/-1;display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--hair);padding-top:16px}
+.setbtn{width:76px;height:76px;border-radius:50%;border:1.5px solid #C9C9C0;background:#fff;cursor:pointer;font-family:inherit;color:var(--dim);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.setbtn b{font-size:1.45rem;line-height:1}.setbtn span{font-size:.68rem}
+.setbtn.done{background:#7E927A;border-color:#7E927A;color:#fff}
+.weight{border:1.5px dashed #C9C9C0;border-radius:999px;padding:0 22px;height:64px;font-size:1rem;font-family:inherit;width:190px;background:transparent;color:var(--ink)}
+.weight::placeholder{color:var(--muted)}
+@media(max-width:700px){.setbtn{width:64px;height:64px}.weight{width:150px;height:56px}}
+
+.rest{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rest select{width:auto;font-size:.9rem;padding:10px 14px;border-width:1.5px}
+.restbtn{border:1.5px solid var(--teal);color:var(--teal);background:#fff;border-radius:999px;padding:11px 20px;font-weight:800;font-family:inherit;cursor:pointer;font-size:.92rem}
+.restbtn.running{background:var(--orange);border-color:var(--orange);color:#fff}
 </style></head><body><div class="wrap">
 <div class="eyebrow">54 歲・重訓 3 年・每週 2 天</div>
 <h1>訓練課表</h1>
@@ -31,7 +44,7 @@ select{width:100%;font-size:1.12rem;font-weight:800;font-family:inherit;color:va
 <div class="tabs daytabs" id="dayTabs"></div>
 <div class="note">暖身 5–10 分鐘；主項 RIR 2、輔助 RIR 1–2；先加次數到區間上限，再加重約 2.5 kg；換套第一週重量降約 10%；關節刺痛立刻停止。高軸向主項當天不疊加高張力划船／臀推。</div>
 <div id="content"></div>
-<div class="foot">動作來源：使用者提供的課表清單（muse_notion_google_sheets.md）。小腿無保留項目，不排小腿孤立訓練。版號 2026-12-24 MUUUUU 課表單套版</div>
+<div class="foot">動作來源：使用者提供的課表清單（muse_notion_google_sheets.md）。小腿無保留項目，不排小腿孤立訓練。版號 2026-12-24 MUUUUU 課表休息計時版</div>
 </div>
 <script>
 const O=(name,sets,reps,rir,note)=>({name,sets,reps,rir,note});
@@ -51,7 +64,20 @@ B:{label:'課表 B',day1:{squat:1,hinge:1},day2:{push:2,pull:3}},
 C:{label:'課表 C',day1:{squat:4,hinge:2},day2:{push:3,pull:4}}
 };
 const VIDEOS=["死蟲式", "鳥狗式", "臀橋（喚醒啟動）", "槓鈴背蹲", "平板啞鈴臥推", "保加利亞分腿蹲", "登階", "啞鈴側平舉", "臀橋", "羅馬尼亞硬舉", "啞鈴羅馬尼亞硬舉", "正握引體向上", "啞鈴臀推", "單臂啞鈴划船（扶椅支撐）", "槌式彎舉", "站姿啞鈴彎舉", "懸垂抬膝", "槓鈴前蹲", "站姿槓鈴肩推", "單腿羅馬尼亞硬舉（徒手／輕重）", "六角槓硬舉", "相撲硬舉", "上斜啞鈴臥推", "單腿羅馬尼亞硬舉", "水平腿推", "單腳腿推", "哈克深蹲", "坐姿滑輪划船", "反握引體向上", "啞鈴地板臥推", "臀橋（負重）", "仰臥啞鈴臂屈伸", "懸垂舉腿"];
-let plan='A',day=1;const chosen={};
+let plan='A',day=1;const chosen={};const store=JSON.parse(localStorage.getItem('workout_sets_v1')||'{}');function saveStore(){localStorage.setItem('workout_sets_v1',JSON.stringify(store))}function toggleSet(k,i){store[k]=store[k]||{done:[],weight:''};store[k].done[i]=!store[k].done[i];saveStore();render()}function setWeight(k,v){store[k]=store[k]||{done:[],weight:''};store[k].weight=v;saveStore()}
+let restTimer=null,restLeft=0,restKey='';
+function startRest(k,sec,btn){
+ if(restTimer&&restKey===k){clearInterval(restTimer);restTimer=null;btn.textContent='▶ 休息計時';btn.classList.remove('running');return}
+ if(restTimer)clearInterval(restTimer);
+ restKey=k;restLeft=sec;btn.classList.add('running');
+ const tick=()=>{btn.textContent='⏱ '+Math.floor(restLeft/60)+':'+String(restLeft%60).padStart(2,'0')+'（點按停止）';
+  if(restLeft<=0){clearInterval(restTimer);restTimer=null;btn.textContent='✅ 休息結束';btn.classList.remove('running');
+   try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
+   try{const ctx=new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(t=>{const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.value=.15;o.start(ctx.currentTime+t);o.stop(ctx.currentTime+t+.18)})}catch(e){}
+   return}
+  restLeft--};
+ tick();restTimer=setInterval(tick,1000);
+}
 function slots(){
  if(day===1)return[
   {block:1,title:'功能性（啟動）',hint:'選 1～2 項',items:[['啟動一','activation',0],['啟動二','activation',2]]},
@@ -73,9 +99,12 @@ function render(){
  <section class="block"><div class="block-head"><div class="num">${b.block}</div><h2>${b.title}</h2><span>${b.hint}</span></div>
  ${b.items.map(([label,pool,def])=>{
    const key=plan+'-'+day+'-'+label; const idx=chosen[key]??def; const o=POOL[pool][idx];
+   const sk=day+'-'+label+'-'+o.name; const st=store[sk]||{done:[],weight:''};
    return `<div class="slot"><div class="slot-label">${label}<small>同類別 ${POOL[pool].length} 種可選</small></div>
    <select onchange="chosen['${key}']=+this.value;render()">${POOL[pool].map((x,i)=>`<option value="${i}" ${i===idx?'selected':''}>${x.name}</option>`).join('')}</select>
-   <div class="meta"><b>${o.sets} 組 × ${o.reps}</b><br>RIR ${o.rir}・${o.note}<br>${VIDEOS.includes(o.name)?`<a href="videos.html#${encodeURIComponent(o.name)}" style="color:var(--teal);font-weight:800">▶ 教學影片</a>`:'<span style="color:var(--muted)">無影片連結</span>'}</div></div>`}).join('')}
+   <div class="meta"><b>${o.sets} 組 × ${o.reps}</b><br>RIR ${o.rir}・${o.note}<br>${VIDEOS.includes(o.name)?`<a href="videos.html#${encodeURIComponent(o.name)}" style="color:var(--teal);font-weight:800">▶ 教學影片</a>`:'<span style="color:var(--muted)">無影片連結</span>'}</div>
+   <div class="setrow">${Array.from({length:o.sets},(_,i)=>`<button class="setbtn ${st.done[i]?'done':''}" onclick="toggleSet('${sk}',${i})"><b>${st.done[i]?'✓':i+1}</b><span>第${i+1}組</span></button>`).join('')}<input class="weight" placeholder="重量 例:60kg" value="${st.weight||''}" onchange="setWeight('${sk}',this.value)">
+   <span class="rest"><select id="rest-${sk}">${[60,90,120,180].map(x=>`<option value="${x}" ${x===(b.block===2?120:90)?'selected':''}>休息 ${x} 秒</option>`).join('')}</select><button class="restbtn" onclick="startRest('${sk}',+document.getElementById('rest-${sk}').value,this)">▶ 休息計時</button></span></div></div>`}).join('')}
  </section>`).join('');
 }
 render();
