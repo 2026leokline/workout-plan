@@ -27,12 +27,11 @@ select{width:100%;font-size:1.12rem;font-weight:800;font-family:inherit;color:va
 </style></head><body><div class="wrap">
 <div class="eyebrow">54 歲・重訓 3 年・每週 2 天</div>
 <h1>訓練課表</h1>
-<div class="sub">第一天臀腿，第二天上肢＋核心。步驟固定：1 功能性（啟動）→ 2 大肌肉（主項）→ 3 部分肌肉 → 4 核心收尾。每個項目都有同類別 3～5 種選擇，用下拉選單依當天器材與關節感受挑選。A → B → C 輪替，每套 4～6 週。</div>
-<div class="tabs" id="planTabs"></div>
+<div class="sub">第一天臀腿，第二天上肢＋核心。步驟固定：1 功能性（啟動）→ 2 大肌肉（主項）→ 3 部分肌肉 → 4 核心收尾。每個項目都有同類別 3～5 種選擇，用下拉選單依當天器材與關節感受挑選。依當天器材與關節感受用下拉選單調整。</div>
 <div class="tabs daytabs" id="dayTabs"></div>
 <div class="note">暖身 5–10 分鐘；主項 RIR 2、輔助 RIR 1–2；先加次數到區間上限，再加重約 2.5 kg；換套第一週重量降約 10%；關節刺痛立刻停止。高軸向主項當天不疊加高張力划船／臀推。</div>
 <div id="content"></div>
-<div class="foot">動作來源：使用者提供的課表清單（muse_notion_google_sheets.md）。小腿無保留項目，不排小腿孤立訓練。版號 2026-12-24 MUUUUU 課表影片版</div>
+<div class="foot">動作來源：使用者提供的課表清單（muse_notion_google_sheets.md）。小腿無保留項目，不排小腿孤立訓練。版號 2026-12-24 MUUUUU 課表單套版</div>
 </div>
 <script>
 const O=(name,sets,reps,rir,note)=>({name,sets,reps,rir,note});
@@ -66,8 +65,7 @@ function slots(){
   {block:4,title:'核心收尾',hint:'選 2 項',items:[['核心一','core',3],['核心二','core',4]]}];
 }
 function renderTabs(){
- document.getElementById('planTabs').innerHTML=Object.keys(PLANS).map(p=>`<button class="tab ${p===plan?'active':''}" onclick="plan='${p}';render()">${PLANS[p].label}</button>`).join('');
- document.getElementById('dayTabs').innerHTML=[1,2].map(d=>`<button class="tab ${d===day?'active':''}" onclick="day=${d};render()">${d===1?'第一天・臀腿':'第二天・上肢＋核心'}</button>`).join('');
+  document.getElementById('dayTabs').innerHTML=[1,2].map(d=>`<button class="tab ${d===day?'active':''}" onclick="day=${d};render()">${d===1?'第一天・臀腿':'第二天・上肢＋核心'}</button>`).join('');
 }
 function render(){
  renderTabs();
