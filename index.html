@@ -32,7 +32,7 @@ select{width:100%;font-size:1.12rem;font-weight:800;font-family:inherit;color:va
 <div class="tabs daytabs" id="dayTabs"></div>
 <div class="note">暖身 5–10 分鐘；主項 RIR 2、輔助 RIR 1–2；先加次數到區間上限，再加重約 2.5 kg；換套第一週重量降約 10%；關節刺痛立刻停止。高軸向主項當天不疊加高張力划船／臀推。</div>
 <div id="content"></div>
-<div class="foot">動作來源：使用者提供的課表清單（muse_notion_google_sheets.md）。小腿無保留項目，不排小腿孤立訓練。版號 2026-12-24 MUUUUU 課表版</div>
+<div class="foot">動作來源：使用者提供的課表清單（muse_notion_google_sheets.md）。小腿無保留項目，不排小腿孤立訓練。版號 2026-12-24 MUUUUU 課表影片版</div>
 </div>
 <script>
 const O=(name,sets,reps,rir,note)=>({name,sets,reps,rir,note});
@@ -51,6 +51,7 @@ A:{label:'課表 A',day1:{squat:0,hinge:0},day2:{push:0,pull:0}},
 B:{label:'課表 B',day1:{squat:1,hinge:1},day2:{push:2,pull:3}},
 C:{label:'課表 C',day1:{squat:4,hinge:2},day2:{push:3,pull:4}}
 };
+const VIDEOS=["死蟲式", "鳥狗式", "臀橋（喚醒啟動）", "槓鈴背蹲", "平板啞鈴臥推", "保加利亞分腿蹲", "登階", "啞鈴側平舉", "臀橋", "羅馬尼亞硬舉", "啞鈴羅馬尼亞硬舉", "正握引體向上", "啞鈴臀推", "單臂啞鈴划船（扶椅支撐）", "槌式彎舉", "站姿啞鈴彎舉", "懸垂抬膝", "槓鈴前蹲", "站姿槓鈴肩推", "單腿羅馬尼亞硬舉（徒手／輕重）", "六角槓硬舉", "相撲硬舉", "上斜啞鈴臥推", "單腿羅馬尼亞硬舉", "水平腿推", "單腳腿推", "哈克深蹲", "坐姿滑輪划船", "反握引體向上", "啞鈴地板臥推", "臀橋（負重）", "仰臥啞鈴臂屈伸", "懸垂舉腿"];
 let plan='A',day=1;const chosen={};
 function slots(){
  if(day===1)return[
@@ -76,7 +77,7 @@ function render(){
    const key=plan+'-'+day+'-'+label; const idx=chosen[key]??def; const o=POOL[pool][idx];
    return `<div class="slot"><div class="slot-label">${label}<small>同類別 ${POOL[pool].length} 種可選</small></div>
    <select onchange="chosen['${key}']=+this.value;render()">${POOL[pool].map((x,i)=>`<option value="${i}" ${i===idx?'selected':''}>${x.name}</option>`).join('')}</select>
-   <div class="meta"><b>${o.sets} 組 × ${o.reps}</b><br>RIR ${o.rir}・${o.note}</div></div>`}).join('')}
+   <div class="meta"><b>${o.sets} 組 × ${o.reps}</b><br>RIR ${o.rir}・${o.note}<br>${VIDEOS.includes(o.name)?`<a href="videos.html#${encodeURIComponent(o.name)}" style="color:var(--teal);font-weight:800">▶ 教學影片</a>`:'<span style="color:var(--muted)">無影片連結</span>'}</div></div>`}).join('')}
  </section>`).join('');
 }
 render();
