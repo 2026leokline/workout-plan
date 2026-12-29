@@ -59,7 +59,7 @@ select{width:100%;font-size:1.12rem;font-weight:800;font-family:inherit;color:va
 </div></div></div>
 <div class="note">暖身 5–10 分鐘；主項 RIR 2、輔助 RIR 1–2；先加次數到區間上限，再加重約 2.5 kg；換套第一週重量降約 10%；關節刺痛立刻停止。高軸向主項當天不疊加高張力划船／臀推。</div>
 <div id="content"></div>
-<div class="foot">動作來源：使用者提供的課表清單（muse_notion_google_sheets.md）。小腿無保留項目，不排小腿孤立訓練。版號 2026-12-24 MUUUUU 課表置中版</div>
+<div class="foot">動作來源：使用者提供的課表清單（muse_notion_google_sheets.md）。小腿無保留項目，不排小腿孤立訓練。版號 2026-12-29 FB珍藏52支融入版</div>
 </div>
 <script>
 const O=(name,sets,reps,rir,note)=>({name,sets,reps,rir,note});
@@ -129,7 +129,7 @@ function render(){
    const sk=day+'-'+label+'-'+o.name; const st=store[sk]||{done:[],weight:''};
    return `<div class="slot"><div class="slot-label">${label}<small>同類別 ${POOL[pool].length} 種可選</small></div>
    <select onchange="chosen['${key}']=+this.value;render()">${POOL[pool].map((x,i)=>`<option value="${i}" ${i===idx?'selected':''}>${x.name}</option>`).join('')}</select>
-   <div class="meta"><b>${o.sets} 組 × ${o.reps}</b><br>RIR ${o.rir}・${o.note}<br>${VIDEOS.includes(o.name)?`<a href="videos.html#${encodeURIComponent(o.name)}" style="color:var(--teal);font-weight:800">▶ 教學影片</a>`:'<span style="color:var(--muted)">無影片連結</span>'}</div>
+   <div class="meta"><b>${o.sets} 組 × ${o.reps}</b><br>RIR ${o.rir}・${o.note}<br>${VIDEOS.includes(o.name)?`<a href="videos.html#fb-saved#${encodeURIComponent(o.name)}" style="color:var(--teal);font-weight:800">▶ 教學影片</a>`:'<span style="color:var(--muted)">無影片連結</span>'}</div>
    <div class="setrow">${Array.from({length:o.sets},(_,i)=>`<button class="setbtn ${st.done[i]?'done':''}" onclick="toggleSet('${sk}',${i})"><b>${st.done[i]?'✓':i+1}</b><span>第${i+1}組</span></button>`).join('')}<input class="weight" placeholder="重量 例:60kg" value="${st.weight||''}" onchange="setWeight('${sk}',this.value)"></div></div>`}).join('')}
  </section>`).join('');
 }
