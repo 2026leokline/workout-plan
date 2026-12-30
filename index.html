@@ -59,7 +59,7 @@ select{width:100%;font-size:1.12rem;font-weight:800;font-family:inherit;color:va
 </div></div></div>
 <div class="note">暖身 5–10 分鐘；主項 RIR 2、輔助 RIR 1–2；先加次數到區間上限，再加重約 2.5 kg；換套第一週重量降約 10%；關節刺痛立刻停止。高軸向主項當天不疊加高張力划船／臀推。</div>
 <div id="content"></div>
-<div class="foot">動作來源：使用者提供的課表清單（muse_notion_google_sheets.md）。小腿無保留項目，不排小腿孤立訓練。版號 2026-12-30 FB動作可選版</div>
+<div class="foot">動作來源：使用者提供的課表清單（muse_notion_google_sheets.md）。小腿無保留項目，不排小腿孤立訓練。版號 2026-12-30 五階段順序版</div>
 </div>
 <script>
 const O=(name,sets,reps,rir,note)=>({name,sets,reps,rir,note});
@@ -107,15 +107,17 @@ function startRest(k,sec,btn){
 }
 function slots(){
  if(day===1)return[
-  {block:1,title:'功能性（啟動）',hint:'選 1～2 項',items:[['啟動一','activation',0],['啟動二','activation',2]]},
-  {block:2,title:'大肌肉（主項）',hint:'各選 1 項',items:[['蹲主項','squat',PLANS[plan].day1.squat],['髖鉸鏈主項','hinge',PLANS[plan].day1.hinge]]},
-  {block:3,title:'部分肌肉',hint:'選 2 項',items:[['單腿／臀輔助一','legPartial',0],['單腿／臀輔助二','legPartial',3]]},
-  {block:4,title:'核心收尾',hint:'選 2 項',items:[['核心一','core',0],['核心二','core',1]]}];
+  {block:1,title:'熱身與啟動',hint:'5～10 分鐘・動態伸展／關節活動度／輕重量暖身組',items:[['啟動一','activation',0],['啟動二','activation',2]]},
+  {block:2,title:'主要複合動作',hint:'1～2 個・3～4 組 × 6～10 下・休息 2～3 分鐘',items:[['蹲主項','squat',PLANS[plan].day1.squat],['髖鉸鏈主項','hinge',PLANS[plan].day1.hinge]]},
+  {block:3,title:'輔助複合動作',hint:'2 個・3 組 × 8～12 下・休息 90 秒',items:[['輔助一','legPartial',0],['輔助二','legPartial',3]]},
+  {block:4,title:'孤立／單關節動作',hint:'1～2 個・每組 12～15 下・休息 60 秒',items:[['孤立一','legPartial',2],['孤立二','upperPartial',0]]},
+  {block:5,title:'核心或心肺收尾',hint:'5～10 分鐘',items:[['核心一','core',0],['核心二','core',1]]}];
  return[
-  {block:1,title:'功能性（啟動）',hint:'選 1～2 項',items:[['啟動一','activation',0],['啟動二','activation',1]]},
-  {block:2,title:'大肌肉（主項）',hint:'各選 1 項',items:[['推主項','push',PLANS[plan].day2.push],['拉主項','pull',PLANS[plan].day2.pull]]},
-  {block:3,title:'部分肌肉',hint:'選 2～3 項',items:[['肩／手臂一','upperPartial',0],['肩／手臂二','upperPartial',1],['肩／手臂三','upperPartial',3]]},
-  {block:4,title:'核心收尾',hint:'選 2 項',items:[['核心一','core',3],['核心二','core',4]]}];
+  {block:1,title:'熱身與啟動',hint:'5～10 分鐘・動態伸展／關節活動度／輕重量暖身組',items:[['啟動一','activation',0],['啟動二','activation',1]]},
+  {block:2,title:'主要複合動作',hint:'1～2 個・3～4 組 × 6～10 下・休息 2～3 分鐘',items:[['推主項','push',PLANS[plan].day2.push],['拉主項','pull',PLANS[plan].day2.pull]]},
+  {block:3,title:'輔助複合動作',hint:'2 個・3 組 × 8～12 下・休息 90 秒',items:[['輔助推','push',2],['輔助拉','pull',3]]},
+  {block:4,title:'孤立／單關節動作',hint:'1～2 個・每組 12～15 下・休息 60 秒',items:[['孤立一','upperPartial',0],['孤立二','upperPartial',1],['孤立三','upperPartial',3]]},
+  {block:5,title:'核心或心肺收尾',hint:'5～10 分鐘',items:[['核心一','core',3],['核心二','core',4]]}];
 }
 function renderTabs(){
   document.getElementById('dayTabs').innerHTML=[1,2].map(d=>`<button class="tab ${d===day?'active':''}" onclick="day=${d};render()">${d===1?'第一天・臀腿':'第二天・上肢＋核心'}</button>`).join('');
